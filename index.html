@@ -1,106 +1,578 @@
 <!DOCTYPE html>
-<html>
+<html lang="pl">
 <head>
 <meta charset="UTF-8">
-<title>Profesjonalny Kreator CV</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profesjonalny Kreator CV PRO</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
 body {
-  font-family: Arial, sans-serif;
-  margin: 0;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  background: #1a1a2e;
+  color: #fff;
+  min-height: 100vh;
+}
+
+.container {
   display: flex;
-  height: 100vh;
+  min-height: 100vh;
 }
-.form {
+
+.form-panel {
   width: 40%;
-  padding: 20px;
-  background: #f4f4f4;
+  padding: 30px;
+  background: #16213e;
   overflow-y: auto;
+  max-height: 100vh;
 }
-.preview {
+
+.preview-panel {
   width: 60%;
-  padding: 40px;
-  background: white;
+  padding: 30px;
+  background: #0f3460;
+  overflow-y: auto;
+  max-height: 100vh;
 }
-input, textarea {
+
+h2.section-title {
+  color: #e94560;
+  margin: 20px 0 10px 0;
+  font-size: 18px;
+  border-bottom: 2px solid #e94560;
+  padding-bottom: 5px;
+}
+
+input, textarea, select {
   width: 100%;
   margin-bottom: 10px;
-  padding: 8px;
-}
-button {
   padding: 10px;
-  background: black;
+  border: none;
+  border-radius: 5px;
+  background: #fff;
+  color: #333;
+  font-size: 14px;
+}
+
+textarea { resize: vertical; min-height: 80px; }
+
+button {
+  padding: 12px 20px;
+  background: #e94560;
   color: white;
   border: none;
   cursor: pointer;
+  border-radius: 5px;
+  font-weight: bold;
+  font-size: 14px;
+  margin: 5px 5px 5px 0;
+  transition: 0.3s;
 }
+
+button:hover { background: #c73650; transform: translateY(-2px); }
+
+.btn-add { background: #16a085; }
+.btn-add:hover { background: #138d75; }
+.btn-remove { background: #c0392b; padding: 5px 10px; font-size: 12px; }
+
+.entry {
+  background: #1a1a2e;
+  padding: 15px;
+  border-radius: 5px;
+  margin-bottom: 10px;
+  border-left: 3px solid #e94560;
+}
+
+.color-picker, .template-picker {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+  flex-wrap: wrap;
+}
+
+.color-option {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 3px solid transparent;
+  transition: 0.3s;
+}
+
+.color-option.active { border-color: white; transform: scale(1.1); }
+
+.template-option {
+  padding: 10px 15px;
+  background: #1a1a2e;
+  border: 2px solid transparent;
+  cursor: pointer;
+  border-radius: 5px;
+  flex: 1;
+  text-align: center;
+}
+
+.template-option.active { border-color: #e94560; }
+
+/* CV PREVIEW */
 .cv {
-  max-width: 700px;
+  background: white;
+  color: #333;
+  max-width: 800px;
+  margin: 0 auto;
+  min-height: 1000px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+  overflow: hidden;
 }
-h1 {
-  margin-bottom: 5px;
+
+/* TEMPLATE 1 - MODERN */
+.cv.modern .cv-header {
+  background: var(--main-color, #e94560);
+  color: white;
+  padding: 40px;
+  display: flex;
+  align-items: center;
+  gap: 30px;
 }
-.section {
-  margin-top: 20px;
+
+.cv.modern .cv-photo {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: white;
+  background-size: cover;
+  background-position: center;
+  border: 4px solid white;
+}
+
+.cv.modern .cv-name { font-size: 32px; margin-bottom: 10px; }
+.cv.modern .cv-contact { font-size: 14px; opacity: 0.9; }
+.cv.modern .cv-body { padding: 40px; }
+.cv.modern .cv-section { margin-bottom: 30px; }
+.cv.modern .cv-section h3 {
+  color: var(--main-color, #e94560);
+  font-size: 20px;
+  margin-bottom: 15px;
+  border-bottom: 2px solid var(--main-color, #e94560);
+  padding-bottom: 5px;
+}
+
+.cv.modern .cv-item {
+  margin-bottom: 15px;
+  padding-left: 15px;
+  border-left: 3px solid var(--main-color, #e94560);
+}
+
+.cv.modern .cv-item-title { font-weight: bold; font-size: 16px; }
+.cv.modern .cv-item-sub { color: #666; font-size: 14px; margin-bottom: 5px; }
+
+/* TEMPLATE 2 - CLASSIC */
+.cv.classic { padding: 50px; }
+.cv.classic .cv-header {
+  text-align: center;
+  border-bottom: 3px double var(--main-color, #2c3e50);
+  padding-bottom: 20px;
+  margin-bottom: 30px;
+}
+.cv.classic .cv-photo {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background-size: cover;
+  background-position: center;
+  margin: 0 auto 15px;
+  border: 3px solid var(--main-color, #2c3e50);
+}
+.cv.classic .cv-name { font-size: 28px; color: var(--main-color, #2c3e50); }
+.cv.classic .cv-contact { font-size: 14px; color: #555; margin-top: 10px; }
+.cv.classic .cv-section { margin-bottom: 25px; }
+.cv.classic .cv-section h3 {
+  color: var(--main-color, #2c3e50);
+  font-size: 18px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+}
+.cv.classic .cv-item { margin-bottom: 12px; }
+.cv.classic .cv-item-title { font-weight: bold; }
+.cv.classic .cv-item-sub { color: #666; font-style: italic; font-size: 14px; }
+
+/* TEMPLATE 3 - CREATIVE */
+.cv.creative { display: flex; min-height: 1000px; }
+.cv.creative .cv-sidebar {
+  width: 35%;
+  background: var(--main-color, #e94560);
+  color: white;
+  padding: 30px;
+}
+.cv.creative .cv-photo {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  background-size: cover;
+  background-position: center;
+  margin: 0 auto 20px;
+  border: 4px solid white;
+}
+.cv.creative .cv-name { font-size: 24px; text-align: center; margin-bottom: 20px; }
+.cv.creative .cv-sidebar h3 {
+  font-size: 16px;
+  margin: 20px 0 10px;
+  border-bottom: 2px solid white;
+  padding-bottom: 5px;
+  text-transform: uppercase;
+}
+.cv.creative .cv-main { flex: 1; padding: 40px; }
+.cv.creative .cv-section { margin-bottom: 25px; }
+.cv.creative .cv-section h3 {
+  color: var(--main-color, #e94560);
+  font-size: 20px;
+  margin-bottom: 15px;
+}
+.cv.creative .cv-item {
+  margin-bottom: 15px;
+  padding: 10px;
+  background: #f9f9f9;
+  border-radius: 5px;
+}
+.cv.creative .cv-item-title { font-weight: bold; }
+.cv.creative .cv-item-sub { color: #666; font-size: 13px; }
+
+.photo-upload { margin-bottom: 15px; }
+.photo-preview {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: #ddd;
+  background-size: cover;
+  background-position: center;
+  margin-bottom: 10px;
+}
+
+@media (max-width: 768px) {
+  .container { flex-direction: column; }
+  .form-panel, .preview-panel { width: 100%; max-height: none; }
 }
 </style>
 </head>
 <body>
 
-<div class="form">
-  <h2>Dane osobowe</h2>
-  <input id="name" placeholder="Imię i nazwisko">
-  <input id="email" placeholder="Email">
-  <input id="phone" placeholder="Telefon">
-  
-  <h2>Doświadczenie</h2>
-  <textarea id="experience" placeholder="Opisz swoje doświadczenie"></textarea>
-  
-  <h2>Wykształcenie</h2>
-  <textarea id="education" placeholder="Opisz wykształcenie"></textarea>
-  
-  <h2>Umiejętności</h2>
-  <textarea id="skills" placeholder="Wpisz umiejętności"></textarea>
-  
-  <button onclick="generatePDF()">Pobierz PDF</button>
-</div>
+<div class="container">
 
-<div class="preview">
-  <div class="cv" id="cv">
-    <h1 id="p_name">Twoje Imię</h1>
-    <p id="p_email">email@example.com</p>
-    <p id="p_phone">123 456 789</p>
+  <div class="form-panel">
+    <h1 style="color:#e94560; margin-bottom:20px;">🚀 Kreator CV PRO</h1>
     
-    <div class="section">
-      <h3>Doświadczenie</h3>
-      <p id="p_experience"></p>
+    <h2 class="section-title">Szablon</h2>
+    <div class="template-picker">
+      <div class="template-option active" data-template="modern" onclick="changeTemplate('modern', this)">Nowoczesny</div>
+      <div class="template-option" data-template="classic" onclick="changeTemplate('classic', this)">Klasyczny</div>
+      <div class="template-option" data-template="creative" onclick="changeTemplate('creative', this)">Kreatywny</div>
     </div>
     
-    <div class="section">
-      <h3>Wykształcenie</h3>
-      <p id="p_education"></p>
+    <h2 class="section-title">Kolor motywu</h2>
+    <div class="color-picker">
+      <div class="color-option active" style="background:#e94560" onclick="changeColor('#e94560', this)"></div>
+      <div class="color-option" style="background:#2c3e50" onclick="changeColor('#2c3e50', this)"></div>
+      <div class="color-option" style="background:#16a085" onclick="changeColor('#16a085', this)"></div>
+      <div class="color-option" style="background:#8e44ad" onclick="changeColor('#8e44ad', this)"></div>
+      <div class="color-option" style="background:#d35400" onclick="changeColor('#d35400', this)"></div>
+      <div class="color-option" style="background:#2980b9" onclick="changeColor('#2980b9', this)"></div>
     </div>
     
-    <div class="section">
-      <h3>Umiejętności</h3>
-      <p id="p_skills"></p>
+    <h2 class="section-title">Zdjęcie profilowe</h2>
+    <div class="photo-upload">
+      <div class="photo-preview" id="photoPreview"></div>
+      <input type="file" id="photoInput" accept="image/*" onchange="uploadPhoto(event)">
+    </div>
+    
+    <h2 class="section-title">Dane osobowe</h2>
+    <input id="name" placeholder="Imię i nazwisko" oninput="updatePreview()">
+    <input id="position" placeholder="Stanowisko (np. Programista)" oninput="updatePreview()">
+    <input id="email" placeholder="Email" oninput="updatePreview()">
+    <input id="phone" placeholder="Telefon" oninput="updatePreview()">
+    <input id="city" placeholder="Miasto" oninput="updatePreview()">
+    
+    <h2 class="section-title">O mnie</h2>
+    <textarea id="about" placeholder="Krótko o sobie" oninput="updatePreview()"></textarea>
+    
+    <h2 class="section-title">Doświadczenie zawodowe</h2>
+    <div id="experienceList"></div>
+    <button class="btn-add" onclick="addExperience()">+ Dodaj doświadczenie</button>
+    
+    <h2 class="section-title">Wykształcenie</h2>
+    <div id="educationList"></div>
+    <button class="btn-add" onclick="addEducation()">+ Dodaj wykształcenie</button>
+    
+    <h2 class="section-title">Umiejętności</h2>
+    <textarea id="skills" placeholder="Np. JavaScript, Python, Excel (oddziel przecinkami)" oninput="updatePreview()"></textarea>
+    
+    <h2 class="section-title">Języki</h2>
+    <textarea id="languages" placeholder="Np. Angielski - C1, Niemiecki - B2" oninput="updatePreview()"></textarea>
+    
+    <div style="margin-top:30px;">
+      <button onclick="generatePDF()">📥 Pobierz PDF</button>
+      <button onclick="clearAll()" style="background:#c0392b">🗑️ Wyczyść</button>
     </div>
   </div>
+
+  <div class="preview-panel">
+    <div class="cv modern" id="cv">
+      <!-- Wypełniane dynamicznie -->
+    </div>
+  </div>
+
 </div>
 
 <script>
-const inputs = document.querySelectorAll("input, textarea");
+let currentTemplate = 'modern';
+let currentColor = '#e94560';
+let photoData = '';
+let experiences = [];
+let educations = [];
 
-inputs.forEach(input => {
-  input.addEventListener("input", () => {
-    document.getElementById("p_" + input.id).innerText = input.value;
+function changeTemplate(template, el) {
+  currentTemplate = template;
+  document.querySelectorAll('.template-option').forEach(o => o.classList.remove('active'));
+  el.classList.add('active');
+  updatePreview();
+  saveData();
+}
+
+function changeColor(color, el) {
+  currentColor = color;
+  document.querySelectorAll('.color-option').forEach(o => o.classList.remove('active'));
+  el.classList.add('active');
+  updatePreview();
+  saveData();
+}
+
+function uploadPhoto(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    photoData = e.target.result;
+    document.getElementById('photoPreview').style.backgroundImage = `url(${photoData})`;
+    updatePreview();
+    saveData();
+  };
+  reader.readAsDataURL(file);
+}
+
+function addExperience(data = {}) {
+  const id = Date.now() + Math.random();
+  experiences.push({ id, position: data.position || '', company: data.company || '', period: data.period || '', desc: data.desc || '' });
+  renderExperiences();
+  saveData();
+}
+
+function removeExperience(id) {
+  experiences = experiences.filter(e => e.id !== id);
+  renderExperiences();
+  updatePreview();
+  saveData();
+}
+
+function updateExperience(id, field, value) {
+  const exp = experiences.find(e => e.id === id);
+  if (exp) exp[field] = value;
+  updatePreview();
+  saveData();
+}
+
+function renderExperiences() {
+  const list = document.getElementById('experienceList');
+  list.innerHTML = '';
+  experiences.forEach(exp => {
+    list.innerHTML += `
+      <div class="entry">
+        <input placeholder="Stanowisko" value="${exp.position}" oninput="updateExperience(${exp.id}, 'position', this.value)">
+        <input placeholder="Firma" value="${exp.company}" oninput="updateExperience(${exp.id}, 'company', this.value)">
+        <input placeholder="Okres (np. 2020-2023)" value="${exp.period}" oninput="updateExperience(${exp.id}, 'period', this.value)">
+        <textarea placeholder="Opis obowiązków" oninput="updateExperience(${exp.id}, 'desc', this.value)">${exp.desc}</textarea>
+        <button class="btn-remove" onclick="removeExperience(${exp.id})">Usuń</button>
+      </div>
+    `;
   });
-});
+}
+
+function addEducation(data = {}) {
+  const id = Date.now() + Math.random();
+  educations.push({ id, school: data.school || '', degree: data.degree || '', period: data.period || '' });
+  renderEducations();
+  saveData();
+}
+
+function removeEducation(id) {
+  educations = educations.filter(e => e.id !== id);
+  renderEducations();
+  updatePreview();
+  saveData();
+}
+
+function updateEducation(id, field, value) {
+  const edu = educations.find(e => e.id === id);
+  if (edu) edu[field] = value;
+  updatePreview();
+  saveData();
+}
+
+function renderEducations() {
+  const list = document.getElementById('educationList');
+  list.innerHTML = '';
+  educations.forEach(edu => {
+    list.innerHTML += `
+      <div class="entry">
+        <input placeholder="Szkoła / Uczelnia" value="${edu.school}" oninput="updateEducation(${edu.id}, 'school', this.value)">
+        <input placeholder="Kierunek / Tytuł" value="${edu.degree}" oninput="updateEducation(${edu.id}, 'degree', this.value)">
+        <input placeholder="Okres" value="${edu.period}" oninput="updateEducation(${edu.id}, 'period', this.value)">
+        <button class="btn-remove" onclick="removeEducation(${edu.id})">Usuń</button>
+      </div>
+    `;
+  });
+}
+
+function updatePreview() {
+  const cv = document.getElementById('cv');
+  cv.className = 'cv ' + currentTemplate;
+  cv.style.setProperty('--main-color', currentColor);
+  
+  const name = document.getElementById('name').value || 'Twoje Imię';
+  const position = document.getElementById('position').value || 'Twoje stanowisko';
+  const email = document.getElementById('email').value || 'email@example.com';
+  const phone = document.getElementById('phone').value || '123 456 789';
+  const city = document.getElementById('city').value || 'Miasto';
+  const about = document.getElementById('about').value || '';
+  const skills = document.getElementById('skills').value || '';
+  const languages = document.getElementById('languages').value || '';
+  
+  const photoStyle = photoData ? `background-image: url(${photoData})` : '';
+  
+  let expHTML = experiences.map(e => `
+    <div class="cv-item">
+      <div class="cv-item-title">${e.position || 'Stanowisko'}</div>
+      <div class="cv-item-sub">${e.company || 'Firma'} | ${e.period || 'Okres'}</div>
+      <div>${e.desc || ''}</div>
+    </div>
+  `).join('');
+  
+  let eduHTML = educations.map(e => `
+    <div class="cv-item">
+      <div class="cv-item-title">${e.degree || 'Kierunek'}</div>
+      <div class="cv-item-sub">${e.school || 'Szkoła'} | ${e.period || 'Okres'}</div>
+    </div>
+  `).join('');
+  
+  if (currentTemplate === 'creative') {
+    cv.innerHTML = `
+      <div class="cv-sidebar">
+        <div class="cv-photo" style="${photoStyle}"></div>
+        <div class="cv-name">${name}</div>
+        <div style="text-align:center; opacity:0.9;">${position}</div>
+        <h3>Kontakt</h3>
+        <div style="font-size:13px;">📧 ${email}</div>
+        <div style="font-size:13px;">📱 ${phone}</div>
+        <div style="font-size:13px;">📍 ${city}</div>
+        ${skills ? `<h3>Umiejętności</h3><div style="font-size:13px;">${skills}</div>` : ''}
+        ${languages ? `<h3>Języki</h3><div style="font-size:13px;">${languages}</div>` : ''}
+      </div>
+      <div class="cv-main">
+        ${about ? `<div class="cv-section"><h3>O mnie</h3><p>${about}</p></div>` : ''}
+        ${expHTML ? `<div class="cv-section"><h3>Doświadczenie</h3>${expHTML}</div>` : ''}
+        ${eduHTML ? `<div class="cv-section"><h3>Wykształcenie</h3>${eduHTML}</div>` : ''}
+      </div>
+    `;
+  } else {
+    cv.innerHTML = `
+      <div class="cv-header">
+        <div class="cv-photo" style="${photoStyle}"></div>
+        <div>
+          <div class="cv-name">${name}</div>
+          <div style="opacity:0.9; margin-bottom:10px;">${position}</div>
+          <div class="cv-contact">📧 ${email} | 📱 ${phone} | 📍 ${city}</div>
+        </div>
+      </div>
+      <div class="cv-body">
+        ${about ? `<div class="cv-section"><h3>O mnie</h3><p>${about}</p></div>` : ''}
+        ${expHTML ? `<div class="cv-section"><h3>Doświadczenie zawodowe</h3>${expHTML}</div>` : ''}
+        ${eduHTML ? `<div class="cv-section"><h3>Wykształcenie</h3>${eduHTML}</div>` : ''}
+        ${skills ? `<div class="cv-section"><h3>Umiejętności</h3><p>${skills}</p></div>` : ''}
+        ${languages ? `<div class="cv-section"><h3>Języki</h3><p>${languages}</p></div>` : ''}
+      </div>
+    `;
+  }
+}
 
 function generatePDF() {
-  const element = document.getElementById("cv");
-  html2pdf().from(element).save("CV.pdf");
+  const element = document.getElementById('cv');
+  const name = document.getElementById('name').value || 'CV';
+  const opt = {
+    margin: 0,
+    filename: `CV_${name}.pdf`,
+    image: { type: 'jpeg', quality: 1 },
+    html2canvas: { scale: 2, useCORS: true },
+    jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+  };
+  html2pdf().set(opt).from(element).save();
 }
+
+function saveData() {
+  const data = {
+    name: document.getElementById('name').value,
+    position: document.getElementById('position').value,
+    email: document.getElementById('email').value,
+    phone: document.getElementById('phone').value,
+    city: document.getElementById('city').value,
+    about: document.getElementById('about').value,
+    skills: document.getElementById('skills').value,
+    languages: document.getElementById('languages').value,
+    experiences,
+    educations,
+    template: currentTemplate,
+    color: currentColor,
+    photo: photoData
+  };
+  localStorage.setItem('cvData', JSON.stringify(data));
+}
+
+function loadData() {
+  const data = JSON.parse(localStorage.getItem('cvData') || '{}');
+  if (!data) return;
+  
+  if (data.name) document.getElementById('name').value = data.name;
+  if (data.position) document.getElementById('position').value = data.position;
+  if (data.email) document.getElementById('email').value = data.email;
+  if (data.phone) document.getElementById('phone').value = data.phone;
+  if (data.city) document.getElementById('city').value = data.city;
+  if (data.about) document.getElementById('about').value = data.about;
+  if (data.skills) document.getElementById('skills').value = data.skills;
+  if (data.languages) document.getElementById('languages').value = data.languages;
+  if (data.experiences) experiences = data.experiences;
+  if (data.educations) educations = data.educations;
+  if (data.template) currentTemplate = data.template;
+  if (data.color) currentColor = data.color;
+  if (data.photo) {
+    photoData = data.photo;
+    document.getElementById('photoPreview').style.backgroundImage = `url(${photoData})`;
+  }
+  
+  renderExperiences();
+  renderEducations();
+}
+
+function clearAll() {
+  if (!confirm('Czy na pewno chcesz wyczyścić wszystko?')) return;
+  localStorage.removeItem('cvData');
+  location.reload();
+}
+
+// Inicjalizacja
+loadData();
+document.querySelectorAll('input, textarea').forEach(input => {
+  input.addEventListener('input', () => { updatePreview(); saveData(); });
+});
+updatePreview();
 </script>
 
 </body>
