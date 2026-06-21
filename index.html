@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Profesjonalny Kreator CV PRO</title>
+<title>Kreator CV PRO - Profesjonalne CV w 5 minut</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -15,10 +15,7 @@ body {
   min-height: 100vh;
 }
 
-.container {
-  display: flex;
-  min-height: 100vh;
-}
+.container { display: flex; min-height: 100vh; }
 
 .form-panel {
   width: 40%;
@@ -34,6 +31,7 @@ body {
   background: #0f3460;
   overflow-y: auto;
   max-height: 100vh;
+  position: relative;
 }
 
 h2.section-title {
@@ -75,6 +73,8 @@ button:hover { background: #c73650; transform: translateY(-2px); }
 .btn-add { background: #16a085; }
 .btn-add:hover { background: #138d75; }
 .btn-remove { background: #c0392b; padding: 5px 10px; font-size: 12px; }
+.btn-pay { background: linear-gradient(135deg, #00b09b, #96c93d); font-size: 16px; padding: 15px 30px; }
+.btn-pay:hover { transform: scale(1.05); }
 
 .entry {
   background: #1a1a2e;
@@ -110,9 +110,20 @@ button:hover { background: #c73650; transform: translateY(-2px); }
   border-radius: 5px;
   flex: 1;
   text-align: center;
+  font-size: 13px;
 }
 
 .template-option.active { border-color: #e94560; }
+
+/* SKILL BARS */
+.skill-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.skill-row input[type="text"] { flex: 2; margin: 0; }
+.skill-row input[type="number"] { flex: 1; margin: 0; }
 
 /* CV PREVIEW */
 .cv {
@@ -120,12 +131,30 @@ button:hover { background: #c73650; transform: translateY(-2px); }
   color: #333;
   max-width: 800px;
   margin: 0 auto;
-  min-height: 1000px;
+  min-height: 1100px;
   box-shadow: 0 10px 40px rgba(0,0,0,0.3);
   overflow: hidden;
+  position: relative;
 }
 
-/* TEMPLATE 1 - MODERN */
+/* WATERMARK */
+.cv::before {
+  content: 'DEMO - KUP ABY POBRAĆ';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-45deg);
+  font-size: 80px;
+  color: rgba(233, 69, 96, 0.15);
+  font-weight: bold;
+  pointer-events: none;
+  z-index: 100;
+  white-space: nowrap;
+}
+
+.cv.unlocked::before { display: none; }
+
+/* MODERN TEMPLATE */
 .cv.modern .cv-header {
   background: var(--main-color, #e94560);
   color: white;
@@ -143,10 +172,11 @@ button:hover { background: #c73650; transform: translateY(-2px); }
   background-size: cover;
   background-position: center;
   border: 4px solid white;
+  flex-shrink: 0;
 }
 
 .cv.modern .cv-name { font-size: 32px; margin-bottom: 10px; }
-.cv.modern .cv-contact { font-size: 14px; opacity: 0.9; }
+.cv.modern .cv-contact { font-size: 14px; opacity: 0.9; margin-top: 10px; }
 .cv.modern .cv-body { padding: 40px; }
 .cv.modern .cv-section { margin-bottom: 30px; }
 .cv.modern .cv-section h3 {
@@ -166,7 +196,7 @@ button:hover { background: #c73650; transform: translateY(-2px); }
 .cv.modern .cv-item-title { font-weight: bold; font-size: 16px; }
 .cv.modern .cv-item-sub { color: #666; font-size: 14px; margin-bottom: 5px; }
 
-/* TEMPLATE 2 - CLASSIC */
+/* CLASSIC */
 .cv.classic { padding: 50px; }
 .cv.classic .cv-header {
   text-align: center;
@@ -197,8 +227,8 @@ button:hover { background: #c73650; transform: translateY(-2px); }
 .cv.classic .cv-item-title { font-weight: bold; }
 .cv.classic .cv-item-sub { color: #666; font-style: italic; font-size: 14px; }
 
-/* TEMPLATE 3 - CREATIVE */
-.cv.creative { display: flex; min-height: 1000px; }
+/* CREATIVE */
+.cv.creative { display: flex; min-height: 1100px; }
 .cv.creative .cv-sidebar {
   width: 35%;
   background: var(--main-color, #e94560);
@@ -215,7 +245,7 @@ button:hover { background: #c73650; transform: translateY(-2px); }
   margin: 0 auto 20px;
   border: 4px solid white;
 }
-.cv.creative .cv-name { font-size: 24px; text-align: center; margin-bottom: 20px; }
+.cv.creative .cv-name { font-size: 24px; text-align: center; margin-bottom: 5px; }
 .cv.creative .cv-sidebar h3 {
   font-size: 16px;
   margin: 20px 0 10px;
@@ -239,6 +269,31 @@ button:hover { background: #c73650; transform: translateY(-2px); }
 .cv.creative .cv-item-title { font-weight: bold; }
 .cv.creative .cv-item-sub { color: #666; font-size: 13px; }
 
+/* SKILL BAR IN CV */
+.cv-skill {
+  margin-bottom: 10px;
+}
+.cv-skill-name {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 5px;
+  font-size: 13px;
+}
+.cv-skill-bar {
+  height: 8px;
+  background: #e0e0e0;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.cv-skill-fill {
+  height: 100%;
+  background: var(--main-color, #e94560);
+  transition: width 0.5s;
+}
+
+.cv.creative .cv-skill-bar { background: rgba(255,255,255,0.3); }
+.cv.creative .cv-skill-fill { background: white; }
+
 .photo-upload { margin-bottom: 15px; }
 .photo-preview {
   width: 80px;
@@ -250,9 +305,85 @@ button:hover { background: #c73650; transform: translateY(-2px); }
   margin-bottom: 10px;
 }
 
+/* MODAL */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.85);
+  z-index: 1000;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.modal-overlay.active { display: flex; }
+
+.modal {
+  background: #16213e;
+  padding: 40px;
+  border-radius: 10px;
+  max-width: 500px;
+  width: 100%;
+  text-align: center;
+  border: 2px solid #e94560;
+}
+
+.modal h2 { color: #e94560; margin-bottom: 20px; font-size: 26px; }
+.modal p { margin-bottom: 15px; line-height: 1.6; }
+.modal .price {
+  font-size: 48px;
+  color: #00b09b;
+  font-weight: bold;
+  margin: 20px 0;
+}
+
+.payment-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.modal input {
+  background: #fff;
+  color: #333;
+  padding: 12px;
+  font-size: 16px;
+  text-align: center;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.modal-close {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  background: transparent;
+  color: white;
+  font-size: 30px;
+  cursor: pointer;
+  border: none;
+  padding: 0;
+}
+
+.timer-info {
+  background: #00b09b;
+  color: white;
+  padding: 10px;
+  border-radius: 5px;
+  margin-bottom: 15px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.error-msg { color: #ff6b6b; margin-top: 10px; }
+.success-msg { color: #51cf66; margin-top: 10px; font-weight: bold; }
+
 @media (max-width: 768px) {
   .container { flex-direction: column; }
   .form-panel, .preview-panel { width: 100%; max-height: none; }
+  .cv::before { font-size: 50px; }
 }
 </style>
 </head>
@@ -261,13 +392,16 @@ button:hover { background: #c73650; transform: translateY(-2px); }
 <div class="container">
 
   <div class="form-panel">
-    <h1 style="color:#e94560; margin-bottom:20px;">🚀 Kreator CV PRO</h1>
+    <h1 style="color:#e94560; margin-bottom:5px;">🚀 Kreator CV PRO</h1>
+    <p style="color:#aaa; font-size:13px; margin-bottom:20px;">Profesjonalne CV w 5 minut</p>
+    
+    <div id="timerInfo"></div>
     
     <h2 class="section-title">Szablon</h2>
     <div class="template-picker">
-      <div class="template-option active" data-template="modern" onclick="changeTemplate('modern', this)">Nowoczesny</div>
-      <div class="template-option" data-template="classic" onclick="changeTemplate('classic', this)">Klasyczny</div>
-      <div class="template-option" data-template="creative" onclick="changeTemplate('creative', this)">Kreatywny</div>
+      <div class="template-option active" onclick="changeTemplate('modern', this)">Nowoczesny</div>
+      <div class="template-option" onclick="changeTemplate('classic', this)">Klasyczny</div>
+      <div class="template-option" onclick="changeTemplate('creative', this)">Kreatywny</div>
     </div>
     
     <h2 class="section-title">Kolor motywu</h2>
@@ -293,6 +427,11 @@ button:hover { background: #c73650; transform: translateY(-2px); }
     <input id="phone" placeholder="Telefon" oninput="updatePreview()">
     <input id="city" placeholder="Miasto" oninput="updatePreview()">
     
+    <h2 class="section-title">Social Media</h2>
+    <input id="linkedin" placeholder="LinkedIn (link)" oninput="updatePreview()">
+    <input id="github" placeholder="GitHub (link)" oninput="updatePreview()">
+    <input id="portfolio" placeholder="Portfolio / Strona WWW" oninput="updatePreview()">
+    
     <h2 class="section-title">O mnie</h2>
     <textarea id="about" placeholder="Krótko o sobie" oninput="updatePreview()"></textarea>
     
@@ -304,32 +443,116 @@ button:hover { background: #c73650; transform: translateY(-2px); }
     <div id="educationList"></div>
     <button class="btn-add" onclick="addEducation()">+ Dodaj wykształcenie</button>
     
-    <h2 class="section-title">Umiejętności</h2>
-    <textarea id="skills" placeholder="Np. JavaScript, Python, Excel (oddziel przecinkami)" oninput="updatePreview()"></textarea>
+    <h2 class="section-title">Umiejętności (z poziomem)</h2>
+    <div id="skillsList"></div>
+    <button class="btn-add" onclick="addSkill()">+ Dodaj umiejętność</button>
     
-    <h2 class="section-title">Języki</h2>
-    <textarea id="languages" placeholder="Np. Angielski - C1, Niemiecki - B2" oninput="updatePreview()"></textarea>
+    <h2 class="section-title">Języki obce</h2>
+    <div id="languagesList"></div>
+    <button class="btn-add" onclick="addLanguage()">+ Dodaj język</button>
+    
+    <h2 class="section-title">Certyfikaty</h2>
+    <div id="certificatesList"></div>
+    <button class="btn-add" onclick="addCertificate()">+ Dodaj certyfikat</button>
+    
+    <h2 class="section-title">Projekty</h2>
+    <div id="projectsList"></div>
+    <button class="btn-add" onclick="addProject()">+ Dodaj projekt</button>
+    
+    <h2 class="section-title">Zainteresowania</h2>
+    <textarea id="hobbies" placeholder="Np. fotografia, podróże, programowanie" oninput="updatePreview()"></textarea>
     
     <div style="margin-top:30px;">
-      <button onclick="generatePDF()">📥 Pobierz PDF</button>
+      <button class="btn-pay" onclick="openPaymentModal()">💳 Pobierz PDF (9.99 zł)</button>
       <button onclick="clearAll()" style="background:#c0392b">🗑️ Wyczyść</button>
+    </div>
+    
+    <div style="margin-top:30px; padding:15px; background:#1a1a2e; border-radius:5px; font-size:12px; color:#aaa;">
+      <strong style="color:#e94560;">ℹ️ Jak to działa?</strong><br>
+      1. Wypełnij formularz<br>
+      2. Wybierz szablon i kolor<br>
+      3. Kliknij "Pobierz PDF"<br>
+      4. Opłać 9.99 zł<br>
+      5. Wpisz kod aktywacyjny<br>
+      6. Pobierz czyste CV w PDF (24h dostępu)
     </div>
   </div>
 
   <div class="preview-panel">
-    <div class="cv modern" id="cv">
-      <!-- Wypełniane dynamicznie -->
-    </div>
+    <div class="cv modern" id="cv"></div>
   </div>
 
 </div>
 
+<!-- MODAL PŁATNOŚCI -->
+<div class="modal-overlay" id="paymentModal">
+  <div class="modal" style="position:relative;">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <h2>💎 Odblokuj PDF</h2>
+    <p>Aby pobrać profesjonalne CV bez znaku wodnego, dokonaj płatności:</p>
+    <div class="price">9.99 zł</div>
+    <p style="font-size:14px; color:#aaa;">Dostęp 24h • Bez limitu pobrań</p>
+    
+    <div class="payment-buttons">
+      <a href="https://www.buymeacoffee.com/TWOJALOGIN" target="_blank">
+        <button style="background:#FFDD00; color:#000; width:100%;">☕ Zapłać przez Buy Me a Coffee</button>
+      </a>
+      <a href="https://paypal.me/TWOJEPAYPAL/2.50" target="_blank">
+        <button style="background:#0070ba; width:100%;">💰 Zapłać przez PayPal ($2.50)</button>
+      </a>
+    </div>
+    
+    <p style="font-size:13px; margin-top:20px;">
+      📧 Po opłacie wyślij screenshot na:<br>
+      <strong style="color:#e94560;">twoj@email.com</strong><br>
+      otrzymasz kod aktywacyjny w ciągu kilku godzin.
+    </p>
+    
+    <hr style="margin:20px 0; border-color:#333;">
+    
+    <h3 style="color:#00b09b;">🔓 Mam już kod aktywacyjny</h3>
+    <input id="activationCode" placeholder="WPISZ KOD" maxlength="12">
+    <button onclick="activateCode()" style="background:#00b09b; width:100%; margin-top:10px;">Aktywuj</button>
+    <div id="activationMsg"></div>
+  </div>
+</div>
+
 <script>
+// ==================== KONFIGURACJA ====================
+// LISTA WAŻNYCH KODÓW AKTYWACYJNYCH (zmień na własne!)
+const VALID_CODES = [
+  'CV-7K9X-2M4P',
+  'CV-3N8R-5T2W',
+  'CV-9P4L-6Q1Z',
+  'CV-2H5J-8B3F',
+  'CV-6Y4D-1V7M',
+  'CV-8X2N-3K9P',
+  'CV-4R7T-5L2W',
+  'CV-1Q9Z-6M4B',
+  'CV-5F3J-2H8K',
+  'CV-7N6R-4Y1P',
+  'CV-3M8B-9T5X',
+  'CV-2P4Q-7L3W',
+  'CV-6K9V-1Z8M',
+  'CV-4H7N-5R2B',
+  'CV-8J3F-6Y9P',
+  'CV-1T5L-2X4R',
+  'CV-9W6M-3K7N',
+  'CV-5B2H-8Q1J',
+  'CV-7V4Z-6P9T',
+  'CV-3R8N-2M5L'
+];
+// ==================== KONIEC KONFIGURACJI ====================
+
 let currentTemplate = 'modern';
 let currentColor = '#e94560';
 let photoData = '';
 let experiences = [];
 let educations = [];
+let skills = [];
+let languages = [];
+let certificates = [];
+let projects = [];
 
 function changeTemplate(template, el) {
   currentTemplate = template;
@@ -360,27 +583,20 @@ function uploadPhoto(event) {
   reader.readAsDataURL(file);
 }
 
-function addExperience(data = {}) {
-  const id = Date.now() + Math.random();
-  experiences.push({ id, position: data.position || '', company: data.company || '', period: data.period || '', desc: data.desc || '' });
-  renderExperiences();
-  saveData();
+// EXPERIENCE
+function addExperience() {
+  experiences.push({ id: Date.now()+Math.random(), position:'', company:'', period:'', desc:'' });
+  renderExperiences(); saveData();
 }
-
 function removeExperience(id) {
   experiences = experiences.filter(e => e.id !== id);
-  renderExperiences();
-  updatePreview();
-  saveData();
+  renderExperiences(); updatePreview(); saveData();
 }
-
 function updateExperience(id, field, value) {
   const exp = experiences.find(e => e.id === id);
   if (exp) exp[field] = value;
-  updatePreview();
-  saveData();
+  updatePreview(); saveData();
 }
-
 function renderExperiences() {
   const list = document.getElementById('experienceList');
   list.innerHTML = '';
@@ -389,35 +605,27 @@ function renderExperiences() {
       <div class="entry">
         <input placeholder="Stanowisko" value="${exp.position}" oninput="updateExperience(${exp.id}, 'position', this.value)">
         <input placeholder="Firma" value="${exp.company}" oninput="updateExperience(${exp.id}, 'company', this.value)">
-        <input placeholder="Okres (np. 2020-2023)" value="${exp.period}" oninput="updateExperience(${exp.id}, 'period', this.value)">
+        <input placeholder="Okres (np. 01.2020 - 12.2023)" value="${exp.period}" oninput="updateExperience(${exp.id}, 'period', this.value)">
         <textarea placeholder="Opis obowiązków" oninput="updateExperience(${exp.id}, 'desc', this.value)">${exp.desc}</textarea>
         <button class="btn-remove" onclick="removeExperience(${exp.id})">Usuń</button>
-      </div>
-    `;
+      </div>`;
   });
 }
 
-function addEducation(data = {}) {
-  const id = Date.now() + Math.random();
-  educations.push({ id, school: data.school || '', degree: data.degree || '', period: data.period || '' });
-  renderEducations();
-  saveData();
+// EDUCATION
+function addEducation() {
+  educations.push({ id: Date.now()+Math.random(), school:'', degree:'', period:'' });
+  renderEducations(); saveData();
 }
-
 function removeEducation(id) {
   educations = educations.filter(e => e.id !== id);
-  renderEducations();
-  updatePreview();
-  saveData();
+  renderEducations(); updatePreview(); saveData();
 }
-
 function updateEducation(id, field, value) {
   const edu = educations.find(e => e.id === id);
   if (edu) edu[field] = value;
-  updatePreview();
-  saveData();
+  updatePreview(); saveData();
 }
-
 function renderEducations() {
   const list = document.getElementById('educationList');
   list.innerHTML = '';
@@ -428,61 +636,208 @@ function renderEducations() {
         <input placeholder="Kierunek / Tytuł" value="${edu.degree}" oninput="updateEducation(${edu.id}, 'degree', this.value)">
         <input placeholder="Okres" value="${edu.period}" oninput="updateEducation(${edu.id}, 'period', this.value)">
         <button class="btn-remove" onclick="removeEducation(${edu.id})">Usuń</button>
-      </div>
-    `;
+      </div>`;
   });
 }
 
+// SKILLS
+function addSkill() {
+  skills.push({ id: Date.now()+Math.random(), name:'', level:80 });
+  renderSkills(); saveData();
+}
+function removeSkill(id) {
+  skills = skills.filter(s => s.id !== id);
+  renderSkills(); updatePreview(); saveData();
+}
+function updateSkill(id, field, value) {
+  const s = skills.find(s => s.id === id);
+  if (s) s[field] = field === 'level' ? parseInt(value) : value;
+  updatePreview(); saveData();
+}
+function renderSkills() {
+  const list = document.getElementById('skillsList');
+  list.innerHTML = '';
+  skills.forEach(s => {
+    list.innerHTML += `
+      <div class="entry">
+        <div class="skill-row">
+          <input type="text" placeholder="Umiejętność" value="${s.name}" oninput="updateSkill(${s.id}, 'name', this.value)">
+          <input type="number" min="0" max="100" value="${s.level}" oninput="updateSkill(${s.id}, 'level', this.value)">
+          <button class="btn-remove" onclick="removeSkill(${s.id})">×</button>
+        </div>
+      </div>`;
+  });
+}
+
+// LANGUAGES
+function addLanguage() {
+  languages.push({ id: Date.now()+Math.random(), name:'', level:'B2' });
+  renderLanguages(); saveData();
+}
+function removeLanguage(id) {
+  languages = languages.filter(l => l.id !== id);
+  renderLanguages(); updatePreview(); saveData();
+}
+function updateLanguage(id, field, value) {
+  const l = languages.find(l => l.id === id);
+  if (l) l[field] = value;
+  updatePreview(); saveData();
+}
+function renderLanguages() {
+  const list = document.getElementById('languagesList');
+  list.innerHTML = '';
+  languages.forEach(l => {
+    list.innerHTML += `
+      <div class="entry">
+        <div class="skill-row">
+          <input type="text" placeholder="Język" value="${l.name}" oninput="updateLanguage(${l.id}, 'name', this.value)">
+          <input type="text" placeholder="Poziom" value="${l.level}" oninput="updateLanguage(${l.id}, 'level', this.value)">
+          <button class="btn-remove" onclick="removeLanguage(${l.id})">×</button>
+        </div>
+      </div>`;
+  });
+}
+
+// CERTIFICATES
+function addCertificate() {
+  certificates.push({ id: Date.now()+Math.random(), name:'', issuer:'', year:'' });
+  renderCertificates(); saveData();
+}
+function removeCertificate(id) {
+  certificates = certificates.filter(c => c.id !== id);
+  renderCertificates(); updatePreview(); saveData();
+}
+function updateCertificate(id, field, value) {
+  const c = certificates.find(c => c.id === id);
+  if (c) c[field] = value;
+  updatePreview(); saveData();
+}
+function renderCertificates() {
+  const list = document.getElementById('certificatesList');
+  list.innerHTML = '';
+  certificates.forEach(c => {
+    list.innerHTML += `
+      <div class="entry">
+        <input placeholder="Nazwa certyfikatu" value="${c.name}" oninput="updateCertificate(${c.id}, 'name', this.value)">
+        <input placeholder="Wystawca" value="${c.issuer}" oninput="updateCertificate(${c.id}, 'issuer', this.value)">
+        <input placeholder="Rok" value="${c.year}" oninput="updateCertificate(${c.id}, 'year', this.value)">
+        <button class="btn-remove" onclick="removeCertificate(${c.id})">Usuń</button>
+      </div>`;
+  });
+}
+
+// PROJECTS
+function addProject() {
+  projects.push({ id: Date.now()+Math.random(), name:'', desc:'', link:'' });
+  renderProjects(); saveData();
+}
+function removeProject(id) {
+  projects = projects.filter(p => p.id !== id);
+  renderProjects(); updatePreview(); saveData();
+}
+function updateProject(id, field, value) {
+  const p = projects.find(p => p.id === id);
+  if (p) p[field] = value;
+  updatePreview(); saveData();
+}
+function renderProjects() {
+  const list = document.getElementById('projectsList');
+  list.innerHTML = '';
+  projects.forEach(p => {
+    list.innerHTML += `
+      <div class="entry">
+        <input placeholder="Nazwa projektu" value="${p.name}" oninput="updateProject(${p.id}, 'name', this.value)">
+        <textarea placeholder="Opis projektu" oninput="updateProject(${p.id}, 'desc', this.value)">${p.desc}</textarea>
+        <input placeholder="Link (opcjonalnie)" value="${p.link}" oninput="updateProject(${p.id}, 'link', this.value)">
+        <button class="btn-remove" onclick="removeProject(${p.id})">Usuń</button>
+      </div>`;
+  });
+}
+
+// UPDATE PREVIEW
 function updatePreview() {
   const cv = document.getElementById('cv');
   cv.className = 'cv ' + currentTemplate;
+  if (isUnlocked()) cv.classList.add('unlocked');
   cv.style.setProperty('--main-color', currentColor);
   
-  const name = document.getElementById('name').value || 'Twoje Imię';
-  const position = document.getElementById('position').value || 'Twoje stanowisko';
-  const email = document.getElementById('email').value || 'email@example.com';
-  const phone = document.getElementById('phone').value || '123 456 789';
-  const city = document.getElementById('city').value || 'Miasto';
-  const about = document.getElementById('about').value || '';
-  const skills = document.getElementById('skills').value || '';
-  const languages = document.getElementById('languages').value || '';
+  const v = id => document.getElementById(id).value;
+  const name = v('name') || 'Twoje Imię';
+  const position = v('position') || 'Twoje stanowisko';
+  const email = v('email') || 'email@example.com';
+  const phone = v('phone') || '123 456 789';
+  const city = v('city') || 'Miasto';
+  const linkedin = v('linkedin');
+  const github = v('github');
+  const portfolio = v('portfolio');
+  const about = v('about');
+  const hobbies = v('hobbies');
   
   const photoStyle = photoData ? `background-image: url(${photoData})` : '';
+  
+  let socialHTML = '';
+  if (linkedin) socialHTML += `<div style="font-size:13px;">💼 ${linkedin}</div>`;
+  if (github) socialHTML += `<div style="font-size:13px;">💻 ${github}</div>`;
+  if (portfolio) socialHTML += `<div style="font-size:13px;">🌐 ${portfolio}</div>`;
   
   let expHTML = experiences.map(e => `
     <div class="cv-item">
       <div class="cv-item-title">${e.position || 'Stanowisko'}</div>
       <div class="cv-item-sub">${e.company || 'Firma'} | ${e.period || 'Okres'}</div>
       <div>${e.desc || ''}</div>
-    </div>
-  `).join('');
+    </div>`).join('');
   
   let eduHTML = educations.map(e => `
     <div class="cv-item">
       <div class="cv-item-title">${e.degree || 'Kierunek'}</div>
       <div class="cv-item-sub">${e.school || 'Szkoła'} | ${e.period || 'Okres'}</div>
-    </div>
+    </div>`).join('');
+  
+  let skillsHTML = skills.map(s => `
+    <div class="cv-skill">
+      <div class="cv-skill-name"><span>${s.name || 'Umiejętność'}</span><span>${s.level}%</span></div>
+      <div class="cv-skill-bar"><div class="cv-skill-fill" style="width:${s.level}%"></div></div>
+    </div>`).join('');
+  
+  let langHTML = languages.map(l => `
+    <div style="margin-bottom:8px;"><strong>${l.name || 'Język'}</strong> - ${l.level || 'Poziom'}</div>
   `).join('');
+  
+  let certHTML = certificates.map(c => `
+    <div class="cv-item">
+      <div class="cv-item-title">${c.name || 'Certyfikat'}</div>
+      <div class="cv-item-sub">${c.issuer || 'Wystawca'} ${c.year ? '| '+c.year : ''}</div>
+    </div>`).join('');
+  
+  let projHTML = projects.map(p => `
+    <div class="cv-item">
+      <div class="cv-item-title">${p.name || 'Projekt'}</div>
+      <div>${p.desc || ''}</div>
+      ${p.link ? `<div class="cv-item-sub">🔗 ${p.link}</div>` : ''}
+    </div>`).join('');
   
   if (currentTemplate === 'creative') {
     cv.innerHTML = `
       <div class="cv-sidebar">
         <div class="cv-photo" style="${photoStyle}"></div>
         <div class="cv-name">${name}</div>
-        <div style="text-align:center; opacity:0.9;">${position}</div>
+        <div style="text-align:center; opacity:0.9; margin-bottom:15px;">${position}</div>
         <h3>Kontakt</h3>
         <div style="font-size:13px;">📧 ${email}</div>
         <div style="font-size:13px;">📱 ${phone}</div>
         <div style="font-size:13px;">📍 ${city}</div>
-        ${skills ? `<h3>Umiejętności</h3><div style="font-size:13px;">${skills}</div>` : ''}
-        ${languages ? `<h3>Języki</h3><div style="font-size:13px;">${languages}</div>` : ''}
+        ${socialHTML ? '<h3>Social</h3>'+socialHTML : ''}
+        ${skillsHTML ? '<h3>Umiejętności</h3>'+skillsHTML : ''}
+        ${langHTML ? '<h3>Języki</h3>'+langHTML : ''}
+        ${hobbies ? '<h3>Zainteresowania</h3><div style="font-size:13px;">'+hobbies+'</div>' : ''}
       </div>
       <div class="cv-main">
         ${about ? `<div class="cv-section"><h3>O mnie</h3><p>${about}</p></div>` : ''}
         ${expHTML ? `<div class="cv-section"><h3>Doświadczenie</h3>${expHTML}</div>` : ''}
         ${eduHTML ? `<div class="cv-section"><h3>Wykształcenie</h3>${eduHTML}</div>` : ''}
-      </div>
-    `;
+        ${projHTML ? `<div class="cv-section"><h3>Projekty</h3>${projHTML}</div>` : ''}
+        ${certHTML ? `<div class="cv-section"><h3>Certyfikaty</h3>${certHTML}</div>` : ''}
+      </div>`;
   } else {
     cv.innerHTML = `
       <div class="cv-header">
@@ -491,21 +846,105 @@ function updatePreview() {
           <div class="cv-name">${name}</div>
           <div style="opacity:0.9; margin-bottom:10px;">${position}</div>
           <div class="cv-contact">📧 ${email} | 📱 ${phone} | 📍 ${city}</div>
+          ${socialHTML ? '<div style="margin-top:10px;">'+socialHTML+'</div>' : ''}
         </div>
       </div>
       <div class="cv-body">
         ${about ? `<div class="cv-section"><h3>O mnie</h3><p>${about}</p></div>` : ''}
         ${expHTML ? `<div class="cv-section"><h3>Doświadczenie zawodowe</h3>${expHTML}</div>` : ''}
         ${eduHTML ? `<div class="cv-section"><h3>Wykształcenie</h3>${eduHTML}</div>` : ''}
-        ${skills ? `<div class="cv-section"><h3>Umiejętności</h3><p>${skills}</p></div>` : ''}
-        ${languages ? `<div class="cv-section"><h3>Języki</h3><p>${languages}</p></div>` : ''}
-      </div>
-    `;
+        ${skillsHTML ? `<div class="cv-section"><h3>Umiejętności</h3>${skillsHTML}</div>` : ''}
+        ${langHTML ? `<div class="cv-section"><h3>Języki obce</h3>${langHTML}</div>` : ''}
+        ${certHTML ? `<div class="cv-section"><h3>Certyfikaty</h3>${certHTML}</div>` : ''}
+        ${projHTML ? `<div class="cv-section"><h3>Projekty</h3>${projHTML}</div>` : ''}
+        ${hobbies ? `<div class="cv-section"><h3>Zainteresowania</h3><p>${hobbies}</p></div>` : ''}
+      </div>`;
+  }
+}
+
+// ==================== PAYMENT SYSTEM ====================
+function openPaymentModal() {
+  if (isUnlocked()) {
+    generatePDF();
+    return;
+  }
+  document.getElementById('paymentModal').classList.add('active');
+}
+
+function closeModal() {
+  document.getElementById('paymentModal').classList.remove('active');
+}
+
+function activateCode() {
+  const code = document.getElementById('activationCode').value.trim().toUpperCase();
+  const msg = document.getElementById('activationMsg');
+  
+  if (!code) {
+    msg.innerHTML = '<div class="error-msg">Wpisz kod aktywacyjny</div>';
+    return;
+  }
+  
+  if (VALID_CODES.includes(code)) {
+    // Sprawdź czy kod już był użyty
+    const usedCodes = JSON.parse(localStorage.getItem('usedCodes') || '[]');
+    if (usedCodes.includes(code)) {
+      msg.innerHTML = '<div class="error-msg">⚠️ Ten kod został już użyty na innym urządzeniu</div>';
+      return;
+    }
+    
+    // Aktywuj na 24h
+    const expiry = Date.now() + (24 * 60 * 60 * 1000);
+    localStorage.setItem('unlockExpiry', expiry);
+    localStorage.setItem('activeCode', code);
+    
+    msg.innerHTML = '<div class="success-msg">✅ Aktywowano! Możesz pobierać PDF przez 24h</div>';
+    
+    setTimeout(() => {
+      closeModal();
+      updatePreview();
+      updateTimerInfo();
+      generatePDF();
+    }, 1500);
+  } else {
+    msg.innerHTML = '<div class="error-msg">❌ Nieprawidłowy kod</div>';
+  }
+}
+
+function isUnlocked() {
+  const expiry = parseInt(localStorage.getItem('unlockExpiry') || '0');
+  return expiry > Date.now();
+}
+
+function updateTimerInfo() {
+  const info = document.getElementById('timerInfo');
+  if (isUnlocked()) {
+    const expiry = parseInt(localStorage.getItem('unlockExpiry'));
+    const hours = Math.floor((expiry - Date.now()) / (1000 * 60 * 60));
+    const mins = Math.floor(((expiry - Date.now()) % (1000 * 60 * 60)) / (1000 * 60));
+    info.innerHTML = `<div class="timer-info">🔓 PDF odblokowany • Zostało: ${hours}h ${mins}min</div>`;
+  } else {
+    info.innerHTML = '';
   }
 }
 
 function generatePDF() {
+  if (!isUnlocked()) {
+    openPaymentModal();
+    return;
+  }
+  
+  // Zapisz kod jako użyty
+  const code = localStorage.getItem('activeCode');
+  if (code) {
+    const usedCodes = JSON.parse(localStorage.getItem('usedCodes') || '[]');
+    if (!usedCodes.includes(code)) {
+      usedCodes.push(code);
+      localStorage.setItem('usedCodes', JSON.stringify(usedCodes));
+    }
+  }
+  
   const element = document.getElementById('cv');
+  element.classList.add('unlocked');
   const name = document.getElementById('name').value || 'CV';
   const opt = {
     margin: 0,
@@ -517,6 +956,7 @@ function generatePDF() {
   html2pdf().set(opt).from(element).save();
 }
 
+// ==================== SAVE/LOAD ====================
 function saveData() {
   const data = {
     name: document.getElementById('name').value,
@@ -524,11 +964,12 @@ function saveData() {
     email: document.getElementById('email').value,
     phone: document.getElementById('phone').value,
     city: document.getElementById('city').value,
+    linkedin: document.getElementById('linkedin').value,
+    github: document.getElementById('github').value,
+    portfolio: document.getElementById('portfolio').value,
     about: document.getElementById('about').value,
-    skills: document.getElementById('skills').value,
-    languages: document.getElementById('languages').value,
-    experiences,
-    educations,
+    hobbies: document.getElementById('hobbies').value,
+    experiences, educations, skills, languages, certificates, projects,
     template: currentTemplate,
     color: currentColor,
     photo: photoData
@@ -540,16 +981,16 @@ function loadData() {
   const data = JSON.parse(localStorage.getItem('cvData') || '{}');
   if (!data) return;
   
-  if (data.name) document.getElementById('name').value = data.name;
-  if (data.position) document.getElementById('position').value = data.position;
-  if (data.email) document.getElementById('email').value = data.email;
-  if (data.phone) document.getElementById('phone').value = data.phone;
-  if (data.city) document.getElementById('city').value = data.city;
-  if (data.about) document.getElementById('about').value = data.about;
-  if (data.skills) document.getElementById('skills').value = data.skills;
-  if (data.languages) document.getElementById('languages').value = data.languages;
+  ['name','position','email','phone','city','linkedin','github','portfolio','about','hobbies'].forEach(f => {
+    if (data[f]) document.getElementById(f).value = data[f];
+  });
+  
   if (data.experiences) experiences = data.experiences;
   if (data.educations) educations = data.educations;
+  if (data.skills) skills = data.skills;
+  if (data.languages) languages = data.languages;
+  if (data.certificates) certificates = data.certificates;
+  if (data.projects) projects = data.projects;
   if (data.template) currentTemplate = data.template;
   if (data.color) currentColor = data.color;
   if (data.photo) {
@@ -559,6 +1000,10 @@ function loadData() {
   
   renderExperiences();
   renderEducations();
+  renderSkills();
+  renderLanguages();
+  renderCertificates();
+  renderProjects();
 }
 
 function clearAll() {
@@ -567,12 +1012,11 @@ function clearAll() {
   location.reload();
 }
 
-// Inicjalizacja
+// INIT
 loadData();
-document.querySelectorAll('input, textarea').forEach(input => {
-  input.addEventListener('input', () => { updatePreview(); saveData(); });
-});
 updatePreview();
+updateTimerInfo();
+setInterval(updateTimerInfo, 60000); // co minutę
 </script>
 
 </body>
